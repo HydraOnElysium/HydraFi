@@ -6,6 +6,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import { Route, Switch, useLocation, Router as WouterRouter } from 'wouter';
 import { Shell } from '@/components/shell';
 import Home from '@/pages/home';
+import { HowPage, FeesPage } from '@/pages/learn';
 import Vault from '@/pages/vault';
 import Token from '@/pages/token';
 import { Pools, PoolDetail } from '@/pages/pools';
@@ -22,6 +23,8 @@ function Router() {
           <Route path="/" component={Home} />
           <Route path="/app" component={Vault} />
           <Route path="/token" component={Token} />
+          <Route path="/how" component={HowPage} />
+          <Route path="/fees" component={FeesPage} />
           <Route path="/pools" component={Pools} />
           <Route path="/pools/:id" component={PoolDetail} />
           <Route path="/strategy" component={Strategy} />

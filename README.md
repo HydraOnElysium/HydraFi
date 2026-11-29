@@ -13,6 +13,8 @@ HYDRA is a HYPE liquidity strategy on Elysium, alongside a separate $HYDRA token
 * GitHub: https://github.com/HydraOnElysium/HydraFi
 * Montra documentation: https://montramarkets.xyz/docs
 
+The source repository is private. Public visitors cannot read it without repository access and may see a page not found message. Source availability does not establish that vault contracts are deployed or working.
+
 Only use a token address or deployment link after independent verification. The website currently records no verified $HYDRA token address or payout records. An empty record means unreported, not zero.
 
 ## Two ways to participate

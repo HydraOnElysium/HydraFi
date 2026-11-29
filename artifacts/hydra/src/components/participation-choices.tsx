@@ -7,11 +7,20 @@ const fmt = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
 
 /** Two participation paths, then the worked 100 HYPE gain example. */
 export function ParticipationChoices() {
-  const ex = splitPerformanceGain(100);
   return (
-    <section aria-labelledby="choices-title" className="border-y hairline">
+    <section aria-labelledby="choices-title">
       <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-14 md:py-20">
         <h2 id="choices-title" className="eyebrow">Two ways to earn</h2>
+        <ChoicePaths />
+        <GainExample />
+      </div>
+    </section>
+  );
+}
+
+/** The two participation paths, deposit and hold. */
+export function ChoicePaths() {
+  return (
         <div className="content-group mt-6 grid md:grid-cols-2">
           <article className="bg-background/90 p-7 md:p-10 min-w-0" data-testid="card-choice-deposit">
             <div className="mono text-sm text-primary">A</div>
@@ -28,7 +37,13 @@ export function ParticipationChoices() {
             <Link href="/token" className="mt-6 inline-flex items-center gap-1.5 text-[15px] font-semibold text-primary link-u" data-testid="link-choice-rewards">Hold $HYDRA: see HYPE rewards <ArrowRight className="h-4 w-4 shrink-0" /></Link>
           </article>
         </div>
+  );
+}
 
+/** Worked 100 HYPE performance gain example with holder payout status. */
+export function GainExample() {
+  const ex = splitPerformanceGain(100);
+  return (
         <div className="mt-6 grid lg:grid-cols-[minmax(0,1.6fr)_minmax(0,1fr)] gap-6">
           <div className="panel p-7 md:p-9 min-w-0" data-testid="panel-gain-example">
             <div className="label">Worked example, planned model</div>
@@ -48,7 +63,5 @@ export function ParticipationChoices() {
             <Link href="/docs/holder-rewards" className="mt-5 inline-flex items-center gap-1.5 text-sm font-semibold text-primary link-u" data-testid="link-payout-status">Holder rewards <ArrowRight className="h-4 w-4" /></Link>
           </aside>
         </div>
-      </div>
-    </section>
   );
 }

@@ -16,3 +16,11 @@ For the token, verify the HYPE pair, trading fee tier, creator recipient shares 
 
 Vault transactions and distributions are not currently enabled on this website. No wallet connection or signature is requested. This chapter is the reference for verified addresses and permissions when access is available.
 
+## Source repository
+
+The HYDRA source repository on GitHub is private. Public visitors cannot read it without repository access and may see a page not found message. A GitHub account alone does not grant access.
+
+Source availability is separate from deployed contract availability. A repository link is not proof of deployed or working vault contracts, an audit or enabled financial transactions.
+
+[HYDRA source on GitHub, private repository](https://github.com/HydraOnElysium/HydraFi)
+
