@@ -1,6 +1,6 @@
 import { ECONOMICS as E, splitCreatorRevenue, splitPerformanceGain } from "./economics";
 
-export type DocSection = { h: string; p: string[]; table?: { headers: string[]; rows: string[][] } };
+export type DocSection = { h: string; p: string[]; links?: { label: string; href: string }[]; table?: { headers: string[]; rows: string[][] } };
 export type DocChapter = { slug: string; title: string; summary: string; sections: DocSection[] };
 const gain = splitPerformanceGain(100);
 const creator = splitCreatorRevenue(100);
@@ -255,6 +255,10 @@ export const DOCS: DocChapter[] = [
       { h: "Official addresses", p: ["No verified HYDRA token or vault contract address is currently published on this website. Official addresses and explorer links will belong here when available. Names and logos alone do not identify the official contracts."] },
       { h: "What to verify", p: ["For the token, verify the HYPE pair, trading fee tier, creator recipient shares and holder payout configuration. For the vault, verify share accounting, pool permissions, fee rules, withdrawal handling and any administrative controls."] },
       { h: "Access and availability", p: ["Vault transactions and distributions are not currently enabled on this website. No wallet connection or signature is requested. This chapter is the reference for verified addresses and permissions when access is available."] },
+      { h: "Source repository", p: [
+        "The HYDRA source repository on GitHub is private. Public visitors cannot read it without repository access and may see a page not found message. A GitHub account alone does not grant access.",
+        "Source availability is separate from deployed contract availability. A repository link is not proof of deployed or working vault contracts, an audit or enabled financial transactions.",
+      ], links: [{ label: "HYDRA source on GitHub, private repository", href: "https://github.com/HydraOnElysium/HydraFi" }] },
     ],
   },
   {

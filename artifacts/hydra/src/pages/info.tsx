@@ -8,8 +8,18 @@ export { Docs, FaqPage } from "@/pages/docs";
 const BLOCKS = [
   { n: "01", t: "Eligibility", d: ["The pool contains HYPE and pays active outside-LP fees.", "Depth and volume are sustained, not a short spike.", "The paired token is assessed for supply, liquidity and contract exposure.", "A Montra pool must have reached LP-fee activation; creator fees are not outside-LP income."] },
   { n: "02", t: "Scoring", d: ["Expected fee income relative to depth.", "Consistency of volume over the observation window.", "Impermanent loss penalty scaled by paired asset volatility.", "Concentration penalty as a token approaches the exposure cap."] },
-  { n: "03", t: "Limits", d: ["The strategy keeps at least 30% of vault value in HYPE. Larger withdrawals may require selling positions.", "No single non-HYPE token above 20% of vault value.", "A limited number of simultaneous positions."] },
+  { n: "03", t: "Limits", d: ["The strategy keeps at least 30% of vault value in HYPE. Larger withdrawals may require selling positions.", "No single non-HYPE token above 20% of vault value.", "A limited number of simultaneous positions.", `Performance fee of ${E.performanceFee}% only on new net gains above the prior high, after costs. Nothing on deposits, withdrawals or recovered losses.`] },
   { n: "04", t: "Rebalancing", d: ["Move only when the improvement beats exit and entry costs.", "Cooldown after each move.", "Moves can be partial.", "Under stress, weight shifts toward the reserve first."] },
+];
+
+const IDS: Record<string, string> = { "03": "rules", "04": "rebalancing" };
+
+const STEPS = [
+  ["Observe", "Read depth, volume and volatility for approved pools."],
+  ["Screen", "Exclude pools that fail eligibility."],
+  ["Score", "Expected fees net of an impermanent loss penalty."],
+  ["Compare", "Proceed only if the gap beats exit and entry costs."],
+  ["Cool down", "Wait before the next move to limit turnover."],
 ];
 
 const PARAMS: [string, string, "Fee schedule" | "Allocation limit"][] = [
@@ -29,12 +39,25 @@ export function Strategy() {
       </PageHead>
       <div className="mx-auto max-w-[1280px] px-5 md:px-10">
         {BLOCKS.map((b) => (
-          <section key={b.n} className="grid md:grid-cols-[8rem_1fr_1.4fr] gap-5 md:gap-12 py-14 border-b hairline group">
+          <section key={b.n} id={IDS[b.n]} className="scroll-mt-28 grid md:grid-cols-[8rem_1fr_1.4fr] gap-5 md:gap-12 py-14 border-b hairline group">
             <div className="mono text-lg text-primary/60 group-hover:text-primary transition-colors">{b.n}</div>
             <h2 className="font-display text-4xl md:text-5xl">{b.t}</h2>
             <ul className="space-y-3">{b.d.map((x) => <li key={x} className="flex gap-3 text-muted-foreground"><span className="mt-[11px] h-px w-3 bg-primary shrink-0" />{x}</li>)}</ul>
           </section>
         ))}
+        <section aria-labelledby="cycle-title" className="py-16 border-b hairline">
+          <h2 id="cycle-title" className="font-display text-4xl md:text-5xl max-w-3xl">Move only when the benefit <span className="hl">exceeds the cost.</span></h2>
+          <ol className="mt-10 grid sm:grid-cols-2 md:grid-cols-5 gap-8">
+            {STEPS.map(([t, d], i) => (
+              <li key={t} className="group">
+                <div className="mono text-sm text-primary">0{i + 1}</div>
+                <div className="font-display-sm text-2xl mt-4">{t}</div>
+                <p className="text-[15px] text-muted-foreground mt-2">{d}</p>
+                <div className="h-px bg-primary mt-5 w-6 group-hover:w-full transition-all duration-500" />
+              </li>
+            ))}
+          </ol>
+        </section>
         <section className="py-16 grid lg:grid-cols-[1fr_1.4fr] gap-10">
           <div>
             <h2 className="font-display text-4xl">Parameters</h2>

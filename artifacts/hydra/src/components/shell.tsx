@@ -2,7 +2,8 @@ import { createContext, useCallback, useContext, useEffect, useRef, useState, ty
 import { Link, useLocation } from "wouter";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { NAV } from "@/lib/content";
+import { SiX, SiGithub } from "react-icons/si";
+import { NAV, SOCIAL } from "@/lib/content";
 import { HydraEmblem, StoneLayer } from "@/components/hydra-emblem";
 
 const IntroCtx = createContext<{ replay: () => void }>({ replay: () => {} });
@@ -63,19 +64,38 @@ function Intro({ onDone }: { onDone: () => void }) {
   );
 }
 
+function Socials({ size = "h-4 w-4", where }: { size?: string; where: string }) {
+  const items = [
+    { href: SOCIAL.x, label: "HYDRA on X", Icon: SiX, id: "x" },
+    { href: SOCIAL.github, label: "HYDRA source on GitHub, private repository", Icon: SiGithub, id: "github" },
+  ];
+  return (
+    <>
+      {items.map(({ href, label, Icon, id }) => (
+        <a key={id} href={href} target="_blank" rel="noopener noreferrer" aria-label={`${label} (opens in a new tab)`} title={label}
+          className="inline-flex h-9 w-9 items-center justify-center text-muted-foreground hover:text-primary transition-colors" data-testid={`link-${where}-${id}`}>
+          <Icon className={size} aria-hidden="true" />
+        </a>
+      ))}
+    </>
+  );
+}
+
 function NavLinks({ mobile, onNavigate }: { mobile?: boolean; onNavigate?: () => void }) {
   const [loc] = useLocation();
   return (
     <>
       {NAV.map((n) => {
         const active = loc === n.href || loc.startsWith(n.href + "/");
+        const slug = n.href.slice(1);
         return (
           <Link key={n.href} href={n.href} aria-current={active ? "page" : undefined} onClick={onNavigate}
             className={mobile
-              ? `block py-3.5 border-b hairline font-display-sm text-2xl transition-colors ${active ? "text-primary" : "text-foreground hover:text-primary"}`
-              : `shrink-0 text-[14.5px] font-medium transition-colors ${active ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
-            data-testid={`link-${mobile ? "mobile" : "nav"}-${n.label.toLowerCase()}`}>
+              ? `block py-3 border-b hairline font-display-sm text-2xl transition-colors ${active ? "text-primary" : "text-foreground hover:text-primary"}`
+              : `relative shrink-0 py-1 text-[14.5px] font-medium transition-colors ${active ? "text-primary" : "text-muted-foreground hover:text-foreground"}`}
+            data-testid={`link-${mobile ? "mobile" : "nav"}-${slug}`}>
             {n.label}
+            {!mobile && active && <span aria-hidden="true" className="absolute -bottom-0.5 left-0 right-0 mx-auto h-px w-4 bg-primary" />}
           </Link>
         );
       })}
@@ -108,34 +128,37 @@ function Header() {
   useEffect(() => {
     if (!open) return;
     const k = (e: KeyboardEvent) => { if (e.key === "Escape") { setOpen(false); btnRef.current?.focus(); } };
-    const r = () => { if (window.innerWidth >= 1024) setOpen(false); };
+    const r = () => { if (window.innerWidth >= 1280) setOpen(false); };
     window.addEventListener("keydown", k);
     window.addEventListener("resize", r);
     return () => { window.removeEventListener("keydown", k); window.removeEventListener("resize", r); };
   }, [open]);
   return (
     <header className={`sticky top-0 z-50 transition-[background-color,backdrop-filter] duration-500 ${scrolled || open ? "bg-background/90 backdrop-blur-md" : "bg-transparent"}`}>
-      <div className="header-inner">
-      <div className="mx-auto max-w-[1280px] px-5 md:px-10 h-[4.25rem] flex items-center gap-3 md:gap-6">
+      <div className="mx-auto max-w-[1440px] px-5 md:px-10 h-[4.25rem] flex items-center gap-3 xl:gap-8">
         <Link href="/" aria-label="HYDRA home" className="shrink-0 flex items-center gap-2.5 text-primary" data-testid="link-home">
           <Mark />
           <span className="hidden sm:inline font-display text-[22px] tracking-[0.14em] text-foreground">HYDRA</span>
         </Link>
-        <nav className="hidden lg:flex flex-1 justify-center items-center gap-6 xl:gap-9 whitespace-nowrap" aria-label="Main navigation"><NavLinks /></nav>
-        <div className="ml-auto lg:ml-0 flex shrink-0 items-center gap-2">
-          <div className="hidden md:flex items-center gap-2"><Ctas /></div>
-          <button ref={btnRef} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu"
-            className="lg:hidden inline-flex items-center gap-1.5 rounded-full border hairline px-3 py-2 text-sm font-semibold text-foreground hover:border-primary/60 transition-colors" data-testid="button-menu">
-            {open ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}<span>{open ? "Close" : "Menu"}</span>
+        <nav className="hidden xl:flex flex-1 min-w-0 justify-center items-center gap-5 2xl:gap-8 whitespace-nowrap" aria-label="Main navigation"><NavLinks /></nav>
+        <div className="ml-auto xl:ml-0 flex shrink-0 items-center gap-1.5">
+          <div className="hidden sm:flex items-center"><Socials where="header" /></div>
+          <div className="hidden md:flex items-center gap-2 ml-1"><Ctas /></div>
+          <button ref={btnRef} type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? "Close menu" : "Open menu"}
+            className="xl:hidden ml-1 inline-flex items-center gap-1.5 rounded-full border hairline px-3 py-2 text-sm font-semibold text-foreground hover:border-primary/60 transition-colors" data-testid="button-menu">
+            {open ? <X className="h-4 w-4" aria-hidden="true" /> : <Menu className="h-4 w-4" aria-hidden="true" />}<span>{open ? "Close" : "Menu"}</span>
           </button>
         </div>
       </div>
       <div className="md:hidden mx-auto max-w-[1280px] px-5 pb-3 grid grid-cols-2 gap-2"><Ctas mobile /></div>
-      <nav id="mobile-menu" hidden={!open} className="lg:hidden mx-auto max-w-[1280px] px-5 md:px-10 pb-6" aria-label="Main navigation">
-        <NavLinks mobile onNavigate={() => setOpen(false)} />
-      </nav>
+      <div id="mobile-menu" hidden={!open} className="xl:hidden max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain">
+        <nav className="mx-auto max-w-[1280px] px-5 md:px-10 pb-4" aria-label="Mobile navigation">
+          <NavLinks mobile onNavigate={() => setOpen(false)} />
+        </nav>
+        <div className="mx-auto max-w-[1280px] px-5 md:px-10 pb-6 flex items-center gap-2">
+          <span className="label mr-2">Follow HYDRA</span><Socials size="h-5 w-5" where="mobile" />
+        </div>
       </div>
-      <div className="bronze-line h-px" aria-hidden="true" />
     </header>
   );
 }
@@ -143,8 +166,8 @@ function Header() {
 function Footer() {
   const { replay } = useIntro();
   const cols: [string, [string, string][]][] = [
-    ["Product", [["/app", "Vault"], ["/token", "HYDRA token"], ["/pools", "Pools"], ["/strategy", "Strategy"], ["/activity", "Decision ledger"]]],
-    ["Learn", [["/docs", "Documentation"], ["/docs/how-it-works", "How it works"], ["/faq", "FAQ"], ["/docs/glossary", "Glossary"]]],
+    ["Product", [["/app", "Vault"], ["/token", "$HYDRA"], ["/how", "How it works"], ["/fees", "Fees"], ["/pools", "Pools"], ["/strategy", "Strategy"], ["/activity", "Decision ledger"]]],
+    ["Learn", [["/docs", "Documentation"], ["/faq", "FAQ"], ["/docs/glossary", "Glossary"]]],
     ["Information", [["/docs/withdrawals", "Withdrawals"], ["/terms", "Terms"], ["/privacy", "Privacy"]]],
   ];
   return (
@@ -153,7 +176,12 @@ function Footer() {
         <div>
           <div className="flex items-center gap-2.5 text-primary"><Mark className="h-11 w-11" /><span className="font-display text-2xl text-foreground tracking-[0.14em]">HYDRA</span></div>
           <p className="mt-4 text-[15px] text-muted-foreground max-w-sm">A shared HYPE liquidity vault for Elysium holders, allocated across eligible pools by published rules.</p>
-          <button onClick={replay} className="mt-6 text-sm font-semibold text-primary link-u" data-testid="button-replay-intro">Replay intro</button>
+          <div className="mt-5 -ml-2.5 flex items-center"><Socials size="h-[18px] w-[18px]" where="footer" /></div>
+          <p className="mt-2 text-sm text-muted-foreground">
+            <a href={SOCIAL.github} target="_blank" rel="noopener noreferrer" className="text-primary link-u" aria-label="GitHub source, private repository (opens in a new tab)" data-testid="link-footer-source">GitHub source</a>
+            {" "}is private. Repository access is required.
+          </p>
+          <button onClick={replay} className="mt-4 text-sm font-semibold text-primary link-u" data-testid="button-replay-intro">Replay intro</button>
         </div>
         {cols.map(([t, links]) => (
           <div key={t}>
