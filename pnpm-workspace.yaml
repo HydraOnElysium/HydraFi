@@ -1,0 +1,11 @@
+packages:
+  - artifacts/hydra
+
+minimumReleaseAge: 1440
+autoInstallPeers: false
+
+onlyBuiltDependencies:
+  - esbuild
+
+overrides:
+  esbuild: "0.28.2"
