@@ -1,0 +1,26 @@
+# Local dependencies and generated output
+node_modules/
+dist/
+coverage/
+*.tsbuildinfo
+*.log
+.DS_Store
+Thumbs.db
+
+# Never commit credentials or signing material
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.keystore
+*.p12
+
+# Private workspace material does not belong in this repository
+.agents/
+.conversation/
+.local/
+.cache/
+.config/
+attached_assets/
+generated-artifacts/

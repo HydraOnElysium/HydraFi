@@ -1,0 +1,21 @@
+{
+  "name": "hydrafi",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@10.26.1",
+  "engines": {
+    "node": ">=24",
+    "pnpm": ">=10 <11"
+  },
+  "scripts": {
+    "dev": "pnpm --filter @workspace/hydra run dev",
+    "typecheck": "pnpm --filter @workspace/hydra run typecheck",
+    "test": "node --test",
+    "build": "pnpm run typecheck && pnpm --filter @workspace/hydra run build",
+    "preview": "pnpm --filter @workspace/hydra run serve"
+  },
+  "devDependencies": {
+    "typescript": "5.9.3"
+  }
+}
