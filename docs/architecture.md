@@ -18,9 +18,9 @@ The execution model uses an off-chain service to read pool conditions and submit
 
 ## Performance accounting
 
-A fee controller must track HYPE-denominated per-share performance, prior fee-paying highs, flows and costs. The 70/30 platform/holder distribution applies only after the performance fee is calculated and collected.
+The vault records actual contributed HYPE as each account’s fee basis. A redemption removes the corresponding basis and charges only realized proceeds above it. The 70/30 platform/holder distribution applies only after the performance fee is calculated and collected.
 
 ## Revenue distribution
 
-Token creator fees use Montra’s recipient split. Vault performance-fee proceeds form a separate holder reward stream, with separate funding and eligibility accounting. The two sources must remain distinguishable so the same HYPE is never counted twice. Availability is listed in Contracts.
+HYDRA’s share of Montra tax fees uses Montra’s recipient split. Vault performance fee proceeds form a separate holder reward stream, with separate funding and eligibility accounting. The two sources must remain distinguishable so the same HYPE is never counted twice. Availability is listed in Contracts.
 

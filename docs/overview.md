@@ -22,7 +22,7 @@ Depositing HYPE and holding the HYDRA token are different activities. You do not
 
 ## A product-supported revenue model
 
-Received token creator revenue is split 50% to the platform, 30% to holders, 10% to buy and burn HYDRA, and 10% to treasury. The liquidity service charges a 10% performance fee on qualifying new net gains, with 30% of collected performance fees allocated to holders and 70% to the platform.
+HYDRA’s received share of the 3% Montra tax fees is split 50% to the platform, 30% to holders, 10% to buy and burn HYDRA, and 10% to treasury. The liquidity service charges a 10% performance fee on qualifying new net gains, with 30% of collected performance fees allocated to holders and 70% to the platform.
 
 The treasury’s role is to build protocol-owned capital and establish a measured track record in the same strategy. Product revenue provides a potential source of holder rewards independent of trading in HYDRA itself. Treasury and customer balances remain separate.
 

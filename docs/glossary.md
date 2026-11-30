@@ -12,13 +12,13 @@ A trading pool holds assets that people swap between. A liquidity provider suppl
 
 The vault is the shared asset-management contract. Vault shares record a depositor’s proportional interest in its assets. They are different from the HYDRA token.
 
-## Creator revenue
+## HYDRA’s share of Montra tax fees
 
-The part of a Montra pool’s trading fee assigned to the creator’s chosen recipients. The 50/30/10/10 HYDRA split applies to this received stream, not the whole trade.
+The part of the 3% Montra tax fees assigned to HYDRA’s chosen recipients. The 50/30/10/10 HYDRA split applies to this received share, not the whole trade or the full 3% tax.
 
-## High-water mark
+## Redeemed share cost basis
 
-The previous fee-paying performance high measured per share. A performance fee should apply to qualifying new gains above it, not a recovery that merely makes up earlier losses.
+The proportion of an account’s actual HYPE contributions allocated to the shares being redeemed. Only actual redemption proceeds above this amount incur the performance fee.
 
 ## Keeper and rebalancing
 

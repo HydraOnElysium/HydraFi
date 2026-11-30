@@ -1,0 +1,26 @@
+{
+  "name": "@workspace/hydra-relay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./browser": "./src/browser.ts",
+    "./inbox-plan": "./src/inbox-plan.mjs",
+    "./posting-budget": "./src/posting-budget.mjs",
+    "./portfolio": "./src/portfolio.mjs"
+  },
+  "scripts": {
+    "typecheck": "tsc --build",
+    "test": "tsx --test --test-concurrency=1 test/*.test.ts"
+  },
+  "dependencies": {
+    "ethers": "6.17.0",
+    "pg": "8.23.1"
+  },
+  "devDependencies": {
+    "@types/node": "25.9.9",
+    "@types/pg": "8.23.1",
+    "tsx": "4.23.15"
+  }
+}

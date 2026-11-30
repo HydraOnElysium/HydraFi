@@ -2,7 +2,7 @@ import { Link } from "wouter";
 
 const STEPS = [
   { title: "Deposit HYPE, receive shares", detail: "One deposit joins the shared liquidity strategy. Your shares track your portion of its HYPE value. You do not need to buy HYDRA tokens to participate." },
-  { title: "Earn from eligible trading pools", detail: "The strategy keeps HYPE in reserve and allocates eligible capital to approved pools with active liquidity-provider fees. It evaluates the whole position, not just advertised trading volume." },
+  { title: "Earn from eligible trading pools", detail: "The strategy keeps HYPE in reserve and allocates eligible capital to approved pools with active fees paid to liquidity providers. It evaluates the whole position, not just advertised trading volume." },
   { title: "Manage the positions automatically", detail: "The strategy compares trading activity, available liquidity, asset exposure and costs. Positions change only when a qualifying improvement justifies the move." },
 ];
 
@@ -10,14 +10,14 @@ const QUESTIONS = [
   { q: "Who manages the positions?", a: "The execution model uses a keeper to monitor opportunities and submit management transactions. Pool permissions and allocation limits define which actions are allowed. The Contracts chapter is the reference point for addresses, permissions and transaction availability." },
   { q: "What causes a pool switch?", a: "An alternative must meet eligibility requirements and offer a worthwhile improvement after costs and asset exposure. Lower volume is one input, not an automatic trigger. A move can resize one position rather than relocate the whole vault." },
   { q: "What do I control?", a: "You choose how much HYPE to deposit and when to request a withdrawal. All depositors share the strategy and its allocation limits. Buying the HYDRA token is a separate choice." },
-  { q: "How are the service fees shared?", a: "The performance fee is 10% of qualifying new net HYPE gains above the previous fee-paying high. Of that collected fee, 70% goes to the platform and 30% is allocated to token holders. For 100 HYPE of qualifying gains: 90 stays with depositors, 7 goes to the platform and 3 to holders collectively. The HYPE rewards chapter explains the separate distribution streams and availability." },
+  { q: "How are the service fees shared?", a: "The performance fee is 10% of qualifying new net HYPE gains above the previous peak used to calculate fees. Of that collected fee, 70% goes to the platform and 30% is allocated to token holders. For 100 HYPE of qualifying gains: 90 stays with depositors, 7 goes to the platform and 3 to holders collectively. The HYPE rewards chapter explains the separate distribution streams and availability." },
 ];
 
 export function HowItWorks() {
   return (
     <div data-testid="section-how-it-works">
       <div className="max-w-3xl">
-        <h2 className="font-display text-4xl md:text-6xl leading-[1.04]">One vault. <span className="hl">Shared, rule-based allocation.</span></h2>
+        <h2 className="font-display text-4xl md:text-6xl leading-[1.04]">One vault. <span className="hl">One set of rules.</span></h2>
         <p className="mt-6 lede">For HYPE holders who want to provide liquidity without choosing and monitoring each pool themselves.</p>
       </div>
 

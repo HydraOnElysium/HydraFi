@@ -6,7 +6,7 @@ How opportunities qualify, what the keeper considers and why activity alone is n
 
 ## Start with an earning opportunity
 
-A candidate must contain HYPE, support entry and exit at an acceptable cost and have active outside-LP fees. For a Montra pool, HYDRA must check that the LP-fee activation milestone has been reached. Fees advertised for a token’s creator are not automatically available to an outside liquidity provider.
+A candidate must contain HYPE, support entry and exit at an acceptable cost and have active fees for outside liquidity providers. For a Montra pool, HYDRA must check that the LP fee activation milestone has been reached. A token’s own Montra tax allocation is not automatically available to an outside liquidity provider.
 
 Sustained liquidity, trading activity and a review of the paired asset matter. Thin, newly launched or unsuitable pools are not made eligible simply by a high fee tier or a burst of volume.
 
@@ -14,7 +14,7 @@ Sustained liquidity, trading activity and a review of the paired asset matter. T
 
 Expected trading fees must be considered alongside paired-token volatility, inventory changes, concentration, slippage, pool fees and gas. A busy pool can still leave an LP with less HYPE if the paired asset falls substantially.
 
-As a simplified illustration, 1,000,000 HYPE of volume at a 0.5% active LP fee produces roughly 5,000 HYPE-equivalent in total LP fees. An average 10% share of the active liquidity during those trades would capture roughly 500 before costs and inventory changes, not the creator’s separate 2.1% stream.
+As a simplified illustration, 1,000,000 HYPE of volume at a 0.5% active LP fee produces roughly the equivalent of 5,000 HYPE in total LP fees. An average 10% share of the active liquidity during those trades would capture roughly 500 before costs and inventory changes, not the token’s separate 2.1% Montra tax allocation.
 
 ## Reserve and exposure limits
 

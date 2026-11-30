@@ -14,15 +14,19 @@ No HYDRA purchase is required. HYPE depositors hold shares in the liquidity stra
 
 ## Where do I find vault access and official contracts?
 
-The Vault page shows transaction availability. The Contracts chapter is the reference for official addresses and permissions. Vault access is not currently enabled on this website, and no wallet signature is requested.
+The Vault page shows current deposit and withdrawal availability. Deposits use HYPE on Elysium, chain ID 99901. HyperEVM is only the sponsored posting network. The Contracts chapter lists the deployed vault, strategy, operator and fee recipients. Connecting a wallet does not sign anything; deposits and withdrawals each require your explicit wallet approval.
+
+## Is there a maximum deposit amount?
+
+There is no configured customer deposit amount cap per wallet or across the vault. Actual deposits still need enough HYPE for the deposit and Elysium gas, available pool liquidity and successful execution checks. Management investment budgets are separate and scale with vault assets; they are not limits on your deposit size.
 
 ## What is the HYDRA token for?
 
-HYDRA is the separate HYPE-paired token for the platform’s revenue model. Eligible holders are allocated 30% of received token creator fees and 30% of collected vault performance fees. Token ownership does not give a claim on customer deposits.
+HYDRA is the platform’s separate token, paired with HYPE. Eligible holders are allocated 30% of HYDRA’s received share of the 3% Montra tax fees and 30% of collected vault performance fees. Token ownership does not give a claim on customer deposits.
 
 ## How are token trading fees and vault fees split?
 
-For received token creator fees: 50% goes to the platform, 30% to holders in HYPE, 10% to buy and burn HYDRA, and 10% to treasury. For collected vault performance fees: 70% goes to the platform and 30% is allocated to holders. These are two separate revenue streams; their percentages apply to received fees, not deposited capital.
+HYDRA’s received share of the 3% Montra tax fees is split 50% to the platform, 30% to holders in HYPE, 10% to buy and burn HYDRA, and 10% to treasury. For collected vault performance fees: 70% goes to the platform and 30% is allocated to holders. These are two separate revenue streams; their percentages apply to received fees, not deposited capital.
 
 ## Are rewards paid in HYPE?
 
@@ -42,19 +46,19 @@ Montra’s native mechanism accrues eligible HYPE rewards over time and supports
 
 ## Does HYDRA buy back or burn tokens?
 
-10% of received token creator fees is allocated to buy HYDRA and burn the purchased tokens. Execution is Planned: a recipient wallet receives HYPE but does not automatically buy or burn HYDRA. Separate transactions or a verified execution contract are required, with funding, purchase and burn records. Never use a burn address as the HYPE fee recipient. Customer deposits do not fund the budget.
+10% of HYDRA’s received share of the 3% Montra tax fees is allocated to buy HYDRA and burn the purchased tokens. Execution is Planned: a recipient wallet receives HYPE but does not automatically buy or burn HYDRA. Separate transactions or a verified execution contract are required, with funding, purchase and burn records. Never use a burn address as the HYPE fee recipient. Customer deposits do not fund the budget.
 
 ## What does the treasury do?
 
-The treasury receives 10% of token creator revenue. It is separate from the 50% platform allocation and the 10% buy and burn budget. The intention is to maintain a buffer and fund a capped position in the same strategy, building a visible track record measured in HYPE. Treasury assets are separate from customer deposits; the allocation size and wallet controls still need to be published.
+The treasury receives 10% of HYDRA’s share of the 3% Montra tax fees. It is separate from the 50% platform allocation and the 10% buy and burn budget. The intention is to maintain a buffer and fund a capped position in the same strategy, building a visible track record measured in HYPE. Treasury assets are separate from customer deposits; the allocation size and wallet controls still need to be published.
 
 ## What are the token’s buy and sell fees?
 
-The token fee schedule uses Montra’s 3% tier on each buy and each sell. That tier already includes the creator and Montra components. At the published rates the creator stream is 2.6% of trading volume before LP-fee activation and 2.1% afterward; actual combined fees differ slightly because the components compound.
+The 3% Montra tax fees apply to each buy and each sell. They include HYDRA’s share, Montra protocol fees and liquidity provider fees after activation. At the published rates HYDRA’s share is 2.6% of trading volume before LP fee activation and 2.1% afterward; actual combined fees differ slightly because the components compound.
 
 ## How much does HYDRA charge to manage HYPE?
 
-The service fee is 10% of qualifying new net gains measured in HYPE per share, after strategy costs and above the prior fee-paying high. Deposits are not counted as earnings, and recovering a previous loss does not earn a second fee below that high.
+The service fee is 10% of actual HYPE redemption proceeds above the cost basis allocated to the redeemed shares, after pool execution costs. Deposits and estimated paper gains are not earnings. A redemption below its allocated cost basis has no performance fee.
 
 ## How are 100 HYPE of new gains divided?
 
@@ -82,7 +86,7 @@ You do not need to buy or lock HYDRA to use the HYPE liquidity service. Token ho
 
 ## What is the HYPE reserve for?
 
-The current strategy default keeps at least 30% of vault value in HYPE to support withdrawals and new opportunities. It is a shared reserve, not a guaranteed instant-withdrawal allowance or protection against losses.
+New strategy allocations must preserve at least 30% of current vault value in HYPE. Market movements can subsequently change that ratio. It is a shared reserve, not a guaranteed instant withdrawal allowance or protection against losses.
 
 ## Who chooses and moves the positions?
 
@@ -90,11 +94,11 @@ The execution model uses a keeper to monitor approved pools and submit managemen
 
 ## Does HYDRA just chase the busiest pool?
 
-The strategy considers active LP fees, sustained activity, depth, asset exposure and entry and exit costs together. Lower volume prompts a review, not an immediate switch. Another pool must qualify and offer a worthwhile improvement after costs.
+No. The deployed strategy uses the fixed ATH, YTR, UNSEEN and LiquidV pool basket. It checks pool identity, active LP fees and execution protections. It does not automatically select a new token because its volume rises. Changing the basket requires a separately reviewed deployment.
 
 ## Which percentages control allocation?
 
-Current strategy defaults are a minimum 30% HYPE reserve and a maximum 20% of vault value exposed to any one non-HYPE token. These strategy defaults are distinct from the token revenue split and remain subject to validation and final contract settings.
+The deployed contract constrains new allocations with a 30% HYPE reserve and 20% per token exposure cap. The management service additionally limits new investments to 10% of current vault assets per action and 70% per UTC day, less prior usage, with 15 minutes between investments. These are strategy allocation limits, not customer deposit caps or an APY.
 
 ## Can I choose my own pools or customize the rules?
 
@@ -106,8 +110,8 @@ The strategy combines pool screening, a HYPE reserve, concentration limits and c
 
 ## Are customer deposits used to pay token holders?
 
-Customer principal is not a reward budget. The holder allocation comes from the collected performance fee on qualifying new gains, separate from token creator-fee revenue. Treasury capital and team allocations are accounted for separately from customer assets.
+Customer principal is not a reward budget. The holder allocation comes from the collected performance fee on qualifying new gains, separate from HYDRA’s share of the 3% Montra tax fees. Treasury capital and team allocations are accounted for separately from customer assets.
 
 ## Where are official contracts and permissions listed?
 
-The Contracts chapter is the reference point for verified addresses, wallet controls and permissions. No verified address is currently published here. Names, tickers and logos alone do not identify an official HYDRA contract.
+The Contracts chapter lists the existing Elysium vault and strategy, dedicated operator and immutable performance fee recipients. The HYDRA token is launched independently through Montra; do not assume its address from a name, ticker or logo.

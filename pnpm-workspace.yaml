@@ -1,5 +1,7 @@
 packages:
   - artifacts/hydra
+  - contracts
+  - lib/*
 
 minimumReleaseAge: 1440
 autoInstallPeers: false
@@ -9,3 +11,5 @@ onlyBuiltDependencies:
 
 overrides:
   esbuild: "0.28.2"
+  postcss-selector-parser: "6.1.5"
+  tmp: "0.2.7"
