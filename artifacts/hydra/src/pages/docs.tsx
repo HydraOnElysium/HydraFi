@@ -133,6 +133,11 @@ export function Docs() {
                     <a href={`#${anchor(sec.h)}`} aria-label={`Link to ${sec.h}`} className="opacity-0 group-hover/sec:opacity-100 focus:opacity-100 text-primary transition-opacity" data-testid={`link-anchor-${anchor(sec.h)}`}><Hash className="h-4 w-4" /></a>
                   </h2>
                   {sec.p.map((p) => <p key={p} className="text-muted-foreground leading-[1.8] mt-3 text-[16.5px]">{p}</p>)}
+                  {sec.links?.map((link) => (
+                    <p key={link.href} className="mt-3">
+                      <a href={link.href} target="_blank" rel="noopener noreferrer" aria-label={`${link.label} (opens in a new tab)`} className="text-primary link-u break-all">{link.label}</a>
+                    </p>
+                  ))}
                   {sec.table && <DocTable table={sec.table} />}
                 </section>
               ))}

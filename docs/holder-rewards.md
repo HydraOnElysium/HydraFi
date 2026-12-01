@@ -6,7 +6,7 @@ What holders receive, what funds the rewards and how the two payment paths diffe
 
 ## Two identified revenue streams
 
-The revenue schedule allocates 30% of creator-side HYDRA trading fees and 30% of collected vault performance fees to holders collectively. Both allocations are denominated in HYPE.
+The revenue schedule allocates 30% of HYDRA’s received share of the 3% Montra tax fees and 30% of collected vault performance fees to holders collectively. Both allocations are denominated in HYPE.
 
 A token holder does not receive a fixed daily payment, a guaranteed APY or ownership of customer deposits. Their reward depends on eligible token holdings and the revenue actually available to distribute.
 
@@ -20,13 +20,13 @@ Montra excludes certain system and pool balances from eligibility. Contract wall
 
 ## The platform-funded payment path
 
-The vault first calculates qualifying performance, collects the service fee, and accounts for the holder allocation separately. That HYPE then needs a verified funding and claim path that reaches eligible HYDRA holders.
+The vault calculates qualifying realized performance fees and splits collected fees between the immutable platform and manual holder payout wallets. The holder wallet receives 30% of the collected fee, not 30% of deposits or all gains.
 
-Vault-funded distributions are not currently enabled. Funding permissions, eligibility accounting, collection periods and claim mechanics are separate from Montra’s native distribution. Contracts lists transaction and distribution availability.
+Holder distributions from that wallet are manual and separate from Montra's native token rewards. Funding the wallet is not proof that holders have been paid. Do not assume a claim contract, an automatic schedule or a verified distribution until actual payout records are published.
 
 ## What if the token stops trading?
 
-The platform fee allocation provides a potential source of rewards from qualifying customer gains, independently of HYDRA token trading. If token trading generates no creator fees and the platform collects no qualifying performance fees, neither stream produces new rewards.
+The platform fee allocation provides a potential source of rewards from qualifying customer gains, independently of HYDRA token trading. If HYDRA receives no share of Montra tax fees and the platform collects no qualifying performance fees, neither stream produces new rewards.
 
 Treasury investment gains remain treasury assets unless a separate, disclosed distribution rule applies. They are not automatically an additional holder payout.
 

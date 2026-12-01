@@ -6,7 +6,7 @@ Protocol-owned capital, a visible strategy track record and a clear separation f
 
 ## A dedicated 10% allocation
 
-10% of received token creator fees goes to the HYDRA treasury. Its purpose is to accumulate HYPE owned by HYDRA, maintain an operating buffer and support the product over time.
+10% of HYDRA’s received share of the 3% Montra tax fees goes to the HYDRA treasury. Its purpose is to accumulate HYPE owned by HYDRA, maintain an operating buffer and support the product over time.
 
 The platform allocation and buy and burn budget are separate. A treasury label does not establish legal custody, a multisig or withdrawal restrictions; the actual wallet addresses and controls must be published.
 
@@ -26,5 +26,5 @@ The cycle depends on strategy results and product use. It is not a mechanism tha
 
 Customer deposits are not treasury income and cannot be counted as token reward funding. Treasury investment returns can grow protocol-owned assets; fees charged on HYDRA’s own treasury position are internal transfers, not new outside business revenue.
 
-The 10% buy and burn budget comes from received creator fees, not from treasury assets or customer deposits. It requires a separate purchase and burn process; allocating HYPE does not establish that any HYDRA has already been burned.
+The 10% buy and burn budget comes from HYDRA’s received share of Montra tax fees, not from treasury assets or customer deposits. It requires a separate purchase and burn process; allocating HYPE does not establish that any HYDRA has already been burned.
 

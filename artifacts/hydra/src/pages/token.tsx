@@ -4,6 +4,7 @@ import { PageHead } from "@/components/bits";
 import { useSeo } from "@/lib/format";
 import { ECONOMICS as E } from "@/lib/economics";
 import { TOKEN_REWARDS as T } from "@/lib/token-rewards";
+import { useVaultAvailability } from "@/hooks/use-vault-availability";
 
 const ext = "text-primary link-u inline-flex items-center gap-1 break-words";
 
@@ -34,6 +35,7 @@ function Status({ text }: { text: string }) {
 }
 
 export default function Token() {
+  const { actionLabel } = useVaultAvailability();
   useSeo("Hold $HYDRA", "How $HYDRA holders receive HYPE rewards from Montra trading fees and a planned share of vault performance fees. Holding the token is not a vault deposit.");
   const tradingStatus = T.verifiedTokenAddress ? "Token verified" : "Awaiting token verification";
   return (
@@ -51,7 +53,7 @@ export default function Token() {
         <div className="bg-background/90 p-6 md:p-8 min-w-0">
           <div className="mono text-sm text-primary">Vault</div>
           <div className="font-display-sm text-2xl mt-2">Depositing HYPE</div>
-          <p className="mt-2 text-[15px] text-muted-foreground">Vault shares track your portion of the strategy. <Link href="/app" className="text-primary link-u">Preview the vault</Link></p>
+          <p className="mt-2 text-[15px] text-muted-foreground">Vault shares track your portion of the strategy. <Link href="/app" className="text-primary link-u">{actionLabel}</Link></p>
         </div>
       </section>
 
@@ -66,7 +68,7 @@ export default function Token() {
               <div className="min-w-0"><div className="mono text-sm text-primary">Stream 1</div><h3 className="font-display-sm text-2xl md:text-3xl mt-1">From $HYDRA trading fees</h3></div>
               <Status text={tradingStatus} />
             </div>
-            <p className="mt-4 text-[15.5px] max-w-3xl">HYPE distributions through Montra's native holder mechanism. Token trades carry a {E.tokenTradeFee}% buy/sell tier that includes Montra components. The creator fees HYDRA actually receives are split {E.platformShare}% to the platform, {E.tokenHolderShare}% to holders, {E.buyAndBurnShare}% to buy and burn $HYDRA, and {E.treasuryShare}% to treasury.</p>
+            <p className="mt-4 text-[15.5px] max-w-3xl">HYPE distributions through Montra's native holder mechanism. Token buys and sells carry {E.tokenTradeFee}% Montra tax fees. HYDRA’s received share of those fees is split {E.platformShare}% to the platform, {E.tokenHolderShare}% to holders, {E.buyAndBurnShare}% to buy and burn $HYDRA, and {E.treasuryShare}% to treasury.</p>
             <p className="mt-3 text-[15px] text-muted-foreground max-w-3xl">Buy and burn: Planned. The allocated HYPE must first buy $HYDRA, then the purchased tokens must be burned. A fee recipient wallet alone does not perform either step. Execution and burn records are not yet verified on this website.</p>
             <p className="mt-3 text-[15px] text-muted-foreground max-w-3xl">Montra documents that a token paired with HYPE pays rewards in HYPE, with funds streamed over about one hour. Holders can claim directly, paying gas only. An optional keeper push deducts a 0.25% delivery fee and may not happen automatically for small payouts. The feature is documented by Montra; routing for HYDRA is not yet verified.</p>
             <Amounts s={T.trading} />
@@ -83,8 +85,8 @@ export default function Token() {
               <div className="min-w-0"><div className="mono text-sm text-accent">Stream 2</div><h3 className="font-display-sm text-2xl md:text-3xl mt-1">From vault performance fees</h3></div>
               <Status text={T.vault.status} />
             </div>
-            <p className="mt-4 text-[15.5px] max-w-3xl">The vault fee is {E.performanceFee}% of qualifying new net gains after costs, above the previous peak used to calculate fees for each share. {E.performanceHolderShare}% of the performance fee actually collected is allocated to holders. That is {E.performanceHolderShare}% of the fee, not {E.performanceHolderShare}% of profit.</p>
-            <p className="mt-3 text-[15px] text-muted-foreground max-w-3xl">Montra's native holder support does not verify rewards funded by vault fees. This stream stays Planned until the separate route works end to end: HYPE collected, allocated and paid to holders.</p>
+            <p className="mt-4 text-[15.5px] max-w-3xl">The vault fee is {E.performanceFee}% of actual HYPE redemption proceeds above the cost basis allocated to the redeemed shares, after pool execution costs. {E.performanceHolderShare}% of the performance fee actually collected is allocated to holders. That is {E.performanceHolderShare}% of the fee, not {E.performanceHolderShare}% of profit.</p>
+            <p className="mt-3 text-[15px] text-muted-foreground max-w-3xl">The vault sends 30% of collected performance fees to the designated holder wallet for manual distribution. This is separate from Montra's native token rewards and is not an automatic claim contract. Distribution status stays Planned until actual holder payout records are published; funding the wallet alone is not a holder payment.</p>
             <Amounts s={T.vault} />
           </article>
         </div>

@@ -58,15 +58,15 @@ export function EconomicsOverview({ compact = false }: { compact?: boolean }) {
         <div className="eyebrow">HYDRA token trading</div>
         <div className="mt-4 flex flex-wrap items-baseline gap-3">
           <span className="font-display text-7xl md:text-8xl leading-none text-accent">{E.tokenTradeFee}<span className="text-4xl align-top">%</span></span>
-          <span className="text-muted-foreground max-w-[14rem] text-[15px]">total Montra tier on buys and sells, creator fee included, not extra</span>
+          <span className="text-muted-foreground max-w-[14rem] text-[15px]">Montra tax fees on buys and sells, including HYDRA’s share, not an extra charge</span>
         </div>
         {!compact && (
           <div className="mt-6 grid grid-cols-2 gap-3 text-[15px]">
-            <div className="py-4"><div className="label">Creator stream before LP</div><div className="font-display text-3xl mt-1">~{E.creatorBeforeLp}%</div><div className="label mt-1">of trade volume</div></div>
-            <div className="py-4"><div className="label">Creator stream after LP</div><div className="font-display text-3xl mt-1">~{E.creatorAfterLp}%</div><div className="label mt-1">of trade volume</div></div>
+            <div className="py-4"><div className="label">HYDRA share before LP</div><div className="font-display text-3xl mt-1">~{E.creatorBeforeLp}%</div><div className="label mt-1">of trade volume</div></div>
+            <div className="py-4"><div className="label">HYDRA share after LP</div><div className="font-display text-3xl mt-1">~{E.creatorAfterLp}%</div><div className="label mt-1">of trade volume</div></div>
           </div>
         )}
-        <p className="label mt-6 mb-3">How received creator fees are split (100% = creator fees, paid in HYPE)</p>
+        <p className="label mt-6 mb-3">How HYDRA’s received share of Montra tax fees is split (100% = HYDRA’s share, in HYPE)</p>
         <Bar parts={[
           { label: "Platform", value: E.platformShare, tone: "hsl(var(--chart-2))" },
           { label: "Holders", value: E.tokenHolderShare, tone: "hsl(var(--accent))" },
@@ -74,14 +74,14 @@ export function EconomicsOverview({ compact = false }: { compact?: boolean }) {
           { label: "Treasury", value: E.treasuryShare, tone: "hsl(var(--chart-4))" },
         ]} />
         <div className="content-note mt-7 p-5">
-          <div className="label">Example: 100 HYPE of creator fees received</div>
+          <div className="label">Example: HYDRA receives 100 HYPE from Montra tax fees</div>
           <ul className="mt-3 space-y-1.5 text-[15px]">
             <li className="flex justify-between"><span>Platform</span><span className="mono">{fmt(creator.platform)} HYPE</span></li>
             <li className="flex justify-between"><span>Token holders</span><span className="mono">{fmt(creator.holders)} HYPE</span></li>
             <li className="flex justify-between"><span>Buy and burn allocation</span><span className="mono">{fmt(creator.buyAndBurn)} HYPE</span></li>
             <li className="flex justify-between"><span>Treasury</span><span className="mono">{fmt(creator.treasury)} HYPE</span></li>
           </ul>
-          <p className="text-[13.5px] text-muted-foreground mt-3">Published creator rates are approximate because fees compound within each trade.</p>
+          <p className="text-[13.5px] text-muted-foreground mt-3">Published rates for HYDRA’s share are approximate because fees compound within each trade.</p>
           <p className="text-[13.5px] text-muted-foreground mt-3">Buy and burn: Planned. This allocation funds purchases of $HYDRA followed by burns. Sending HYPE to a recipient does not automate those steps.</p>
         </div>
         <Link href="/docs/tokenomics" className="mt-5 inline-flex items-center gap-1 text-[15px] font-semibold text-primary link-u" data-testid="link-econ-tokenomics">Read the full tokenomics <ArrowUpRight className="h-4 w-4" /></Link>

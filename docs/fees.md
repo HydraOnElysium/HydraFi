@@ -6,9 +6,9 @@ See what each percentage applies to and how 100 HYPE of qualifying gains is divi
 
 ## The liquidity service performance fee
 
-10% of qualifying new net gains is the service fee. Performance is measured in HYPE per share after strategy trading costs, above the prior fee-paying high and adjusted for deposits and withdrawals.
+10% of realized HYPE proceeds above the redeemed shares’ allocated cost basis is the service fee, after pool execution costs.
 
-Depositing more money does not create a gain. If a position falls and then recovers, the recovery below the prior fee-paying high does not create another performance fee.
+Depositing more money does not create a gain. Gains already withdrawn are not charged again, and a redemption below its allocated cost basis has no performance fee.
 
 ## Example: 100 HYPE of qualifying gains
 
@@ -23,7 +23,7 @@ This is an accounting illustration, not a projection. Assume 100 HYPE of new fee
 
 ## Example: token trading revenue
 
-At 1,000,000 HYPE of combined monthly HYDRA buy and sell volume after LP activation, the published 2.1% creator rate implies approximately 21,000 HYPE of creator revenue. The 50/30/10/10 split would allocate approximately 10,500 HYPE to the platform, 6,300 to holders collectively, 2,100 to buy and burn HYDRA, and 2,100 to treasury.
+At 1,000,000 HYPE of combined monthly HYDRA buy and sell volume after LP activation, the published 2.1% rate for HYDRA’s share implies approximately 21,000 HYPE received from Montra tax fees. The 50/30/10/10 split would allocate approximately 10,500 HYPE to the platform, 6,300 to holders collectively, 2,100 HYPE to buy and burn HYDRA, and 2,100 HYPE to treasury.
 
 This is assumed trading volume, not a prediction. It excludes compounding differences, variable seed receipts and applicable expenses. An individual holder receives only their eligible proportion of the holder allocation.
 

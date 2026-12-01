@@ -3,6 +3,8 @@ import { Link, useParams } from "wouter";
 import { ArrowLeft, ArrowUpRight, Check, Minus, Search, X } from "lucide-react";
 import { PageHead, PreviewCaption, Empty, riskColor } from "@/components/bits";
 import { POOLS, type PreviewPool } from "@/lib/preview-data";
+import { APPROVED_BASKET } from "@/lib/vault-references";
+import { addressUrl } from "@/lib/vault-chain";
 import { useSeo } from "@/lib/format";
 
 const STATUSES = ["All", "Candidate", "Under review", "Excluded"] as const;
@@ -22,10 +24,19 @@ export function Pools() {
   }, [search, status]);
   return (
     <div>
-      <PageHead eyebrow="Pools" title="Candidate pools," accent="and why.">
-        How the eligibility rules would treat different kinds of HYPE pools. These are assessments, not positions: the vault holds nothing yet.
+      <PageHead eyebrow="Pools" title="The approved basket," accent="and pool rules.">
+        The deployed strategy uses ATH, YTR, UNSEEN and LiquidV pools paired with HYPE. Check the Vault page for actual assets and your position. Educational assessments below are not live holdings or yield reports.
       </PageHead>
       <div className="mx-auto max-w-[1280px] px-5 md:px-10 py-10">
+        <section className="mb-10" aria-label="Approved strategy basket">
+          <h2 className="font-display-sm text-2xl">Deployed strategy basket</h2>
+          <dl className="mt-4 divide-y divide-border border-y hairline">
+            {APPROVED_BASKET.map(pool => <div key={pool.symbol} className="py-3 flex flex-wrap justify-between gap-2">
+              <dt>{pool.symbol} / HYPE</dt><dd className="min-w-0"><a href={addressUrl(pool.token)} target="_blank" rel="noreferrer" className="mono text-sm text-primary break-all link-u">{pool.token}</a></dd>
+            </div>)}
+          </dl>
+          <p className="mt-3 text-sm text-muted-foreground">The manager does not automatically rotate into the illustrative candidates below. Changing the basket requires a separately reviewed deployment.</p>
+        </section>
         <div className="flex flex-col lg:flex-row gap-4 lg:items-center">
           <div className="flex-1 min-w-0 flex items-center border hairline rounded-full px-4 focus-within:border-primary">
             <Search className="h-4 w-4 shrink-0 text-muted-foreground" />
@@ -35,7 +46,7 @@ export function Pools() {
             {STATUSES.map((r) => <button key={r} type="button" onClick={() => setStatus(r)} aria-pressed={status === r} data-on={status === r} className="chip" data-testid={`filter-status-${r.toLowerCase().replace(/ /g, "-")}`}>{r}</button>)}
           </div>
         </div>
-        <div className="mt-6"><PreviewCaption>Illustrative assessments. No capital is allocated and no live metrics are connected.</PreviewCaption></div>
+        <div className="mt-6"><PreviewCaption>Educational assessments only. These examples do not report current vault allocations or live pool metrics.</PreviewCaption></div>
         <div className="mt-6">
           {list.length === 0 ? <Empty title="No pool matches" body="Clear the search or filters to see every candidate." /> : (
             <div className="grid md:grid-cols-2 gap-5">
@@ -85,7 +96,7 @@ export function PoolDetail() {
             <div className="panel p-6 md:p-8 min-w-0">
               <div className="eyebrow">Limits that apply</div>
               <ul className="mt-4 space-y-3 text-[15px] text-muted-foreground">
-                <li>At least 30% of vault value stays in the HYPE reserve.</li>
+                <li>New allocations must preserve a 30% HYPE reserve. Market movements can change the ratio afterward.</li>
                 <li>No single non-HYPE asset may exceed 20% of vault value.</li>
                 <li>Capital moves out only when the expected benefit beats exit and entry costs.</li>
               </ul>

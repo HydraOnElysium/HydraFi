@@ -1,6 +1,6 @@
 # HYDRA documentation
 
-These chapters are exported from the same content and fee constants used by the website. They describe the policy and its implementation status, not proof that contracts have been deployed.
+These chapters are exported from the current website. Contract references and fee rules are not an audit or a guarantee of current service availability. Check the published Vault page for live status.
 
 * [Start here](overview.md)
 * [How the vault works](how-it-works.md)
@@ -17,4 +17,4 @@ These chapters are exported from the same content and fee constants used by the 
 * [Plain-language glossary](glossary.md)
 * [Frequently asked questions](faq.md)
 
-The JavaScript fee helpers demonstrate allocation arithmetic. They do not collect money, enforce limits or implement a vault.
+The Solidity implementations and relay enforcement are included separately. The JavaScript fee examples demonstrate allocation arithmetic only.
